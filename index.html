@@ -14,13 +14,32 @@
     <script>
         let count = 0;
         let catImg = document.getElementById("p");
+
+        const popSounds = [
+            'pops/pop1.mp3',
+            'pops/pop2.mp3',
+            'pops/pop3.mp3',
+            'pops/pop4.mp3'
+        ];
+
+        function playPop() {
+            const src = popSounds[Math.floor(Math.random() * popSounds.length)];
+            const a = new Audio(src);
+            a.volume = 0.9;
+            a.play().catch(() => {});
+        }
+
         function addCount() {
             count++;
             catImg.innerHTML = count;
             catImg.id = "op";
+            playPop();
         }
+
         let close = () => {
-            catImg.id = "p";
+            setTimeout(() => {
+                catImg.id = "p";
+            }, 25);
         }
 
         document.addEventListener('pointerdown', addCount);
